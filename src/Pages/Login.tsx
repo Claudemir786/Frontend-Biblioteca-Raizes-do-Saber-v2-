@@ -1,9 +1,10 @@
-import { useState, type ChangeEvent } from "react"
+import { useContext, useState, type ChangeEvent } from "react"
 import Input from "../Components/Input"
 import Logo from "../Components/Logo"
-
 import ButtonDefault from "../Components/ButonDefault"
 import { loginUser } from "../controller/userController"
+import { UserContext } from "../Context/UserContext";
+import { useNavigate } from "react-router-dom"
 
 const Login = () => {
 
@@ -11,6 +12,13 @@ const Login = () => {
     const [password,setPassword] = useState<string>("");
     const [error,setError] = useState<string>("");
 
+    const navigate = useNavigate();
+    //guarda no context
+    const context = useContext(UserContext);
+    
+    if(!context){
+    throw new Error("UserContext não encontrado");
+    }
  
     const handleLogin = async(e:React.FormEvent<HTMLFormElement>)=>{
         e.preventDefault();
@@ -28,8 +36,16 @@ const Login = () => {
             return;
         }
 
-        alert("Login executado com sucesso!")
+        //utiliza os dados do context api;
+        const {setName,setId} = context;
 
+        if(typeof resultLogin === "object"){
+            setName(resultLogin.user.name);
+            setId(resultLogin.user.id);
+        }
+       
+        alert("Login executado com sucesso!")
+        navigate("/home");
 
     }
     

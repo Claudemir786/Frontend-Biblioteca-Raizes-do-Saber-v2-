@@ -37,11 +37,8 @@ export async function postLogin(email:string,password:string):Promise<boolean | 
         console.log("Resultado vindo do backend");
         
         const res:UserLogin = await result.json();
-
-        console.log(`nome:${res.user.name}, id:${res.user.id}, token:${res.user.token}`);
         
         return res;
-        
         
     } catch (error) {
         console.error("Falha ao fazer o login de usuário");

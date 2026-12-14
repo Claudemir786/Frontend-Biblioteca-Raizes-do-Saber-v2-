@@ -1,5 +1,6 @@
-import { postCreateUser, postLogin } from "../Services/userService";
+import { postCreateUser, postLogin, type UserLogin } from "../Services/userService";
 import { VerifyEmail, VerifyPassword } from "../Util/ConfirmDataUser"
+
 
 export async function createUser(name:string,lastName:string,email:string,password:string,confirmPassword:string):Promise<string | boolean>{
 
@@ -35,7 +36,7 @@ export async function createUser(name:string,lastName:string,email:string,passwo
 }
 
 
-export async function loginUser(email:string,password:string):Promise<boolean | string>{
+export async function loginUser(email:string,password:string):Promise<boolean | string | UserLogin>{
     
     const vPassword = VerifyPassword(password);
     const vEmail = VerifyEmail(email);
@@ -51,11 +52,21 @@ export async function loginUser(email:string,password:string):Promise<boolean | 
         return "Senha inválida\n A Senha deve conter pelo menos um número\nUm caractere especial\n maiuscula e minuscula\nE no minímo 8 caracteres "
     }
 
-    const login = await postLogin(email,password)
+    const login:UserLogin | boolean= await postLogin(email,password)
 
-    if(!login){
+    if(login == false){
         return false;
+    }   
+    
+    if (typeof login === "object" && login !== null && "id" in login.user) {
+        
+        return login;
     }
+
     return true;
+
+    
+
+    
 }
 
