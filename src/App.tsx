@@ -34,11 +34,13 @@ export const App = () => {
           
         <main>
            <Routes>
-            <Route path="/" element={<Login/>}/>
+            <Route path="/" element={<Home/>}/>
             <Route path="/create" element={<Create/>}/>
             <Route path="/home" element={ id !=null ? <Home/> : <Login/>} />
             <Route path="/user/loans" element={  id !=null ?<UserLoans/> : <Login/>}/>
-            <Route path="/user" element={ id !=null ?<UserAccount/> : <Login/>}/>
+            {/*<Route path="/user" element={ id !=null ?<UserAccount/> : <Login/>}/>*/}
+            <Route path="/user" element={<UserAccount/>}/>
+            <Route path="/historic" element={ id !=null ?<HistoricUser/> : <Login/>}/>
             <Route path="/historic" element={ id !=null ?<HistoricUser/> : <Login/>}/>
           </Routes>
         </main>
@@ -47,6 +49,6 @@ export const App = () => {
       </BrowserRouter>
   
 
-
+  
   )
 }

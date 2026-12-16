@@ -18,3 +18,10 @@ export default function options(method:string, body:object){
     }
 
 }
+
+export function optionsGET(method:string){
+    return{
+        method:method,
+        headers:{"Content-Type": "application/json"},
+    }
+}

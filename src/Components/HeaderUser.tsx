@@ -15,16 +15,26 @@ const HeaderUser = ({name,icon,navigate}:Props)=>{
   return (
     <div>
 
-        {icon}
         <div>
-            <button
+            {icon}
+        </div>
+        
+        <div>
+            <div>
+                <p>{name[0]}{name[1]}</p>
+            </div>
+            
+            <div>
+                <button
                 onClick={(e:MouseEvent<HTMLButtonElement>)=>{
                     e.preventDefault();
-                    navigation(`/${navigate}`)
+                    console.log("Clicou no botão")
+                    navigation(`${navigate}`)
                 }}
             >
                 {name}
             </button>
+            </div>
         </div>
     </div>
 
