@@ -1,23 +1,41 @@
-import { useState, type ChangeEvent, type MouseEvent } from "react"
+import { useEffect, useState, type ChangeEvent, type MouseEvent } from "react"
 import HeaderUser from "../../Components/HeaderUser"
 import Input from "../../Components/Input"
 import ButtonDefault from "../../Components/ButonDefault";
 import searchBook from "../../controller/bookController";
+import type { Book } from "../../Services/bookService";
+import ListBook from "../../Components/ListBook";
+import { useContext } from "react";
+import { UserContext } from "../../Context/UserContext";
 
-type Book={
-  url:string;
-  title:string;
-  author:string;
-  category:string;
-}
+
+
 
 function Home() {
   
     const [titleBook,setTitle] = useState<string>("");
     const [error, setError] = useState<string>("");
     const [findedBook, setFindedBook] = useState<boolean>(false);
-    const [booksFinded, setBooksFinded] = useState<object>([])
+    const [booksFinded, setBooksFinded] = useState<Book[]>();
+    const [userId,setUserId] = useState<number>();
+    const [name,setName] = useState<string>("");
 
+     const context = useContext(UserContext);
+    
+      if(!context){
+        throw new Error("User context não encontrado");    
+      }
+
+    useEffect(()=>{
+     
+       const {id,name} = context;
+      if(typeof id === "number" && typeof name === 'string'){
+        setUserId(id);
+        setName(name);
+      }
+      
+    },[])
+     
     async function handleSearch(e:MouseEvent<HTMLButtonElement>){
       e.preventDefault();
       console.log("Clicou no botão de busca");
@@ -25,7 +43,7 @@ function Home() {
       const books = await searchBook(titleBook);
 
       if(typeof books == 'string'){
-        setError(error);
+        setError(books);
         return;
 
       }else{
@@ -39,25 +57,7 @@ function Home() {
 
     }
 
-    {/*componente de renderização de livro */}
-    const LISTBOOK = ({url,title,author,category}:Book)=>{
-
-      return(
-         <div>
-                {/*div da img */}
-                <div>
-                  <img src="" alt="capa do livro" />
-                </div>
-                {/*informaçãoes do livro*/}
-                <div>
-                  <p>{title}</p>
-                  <p>{author}</p>
-                  <p>{category}</p>
-                </div>
-
-           </div>
-      )
-    }
+  
     return (
     <div>
 
@@ -75,7 +75,7 @@ function Home() {
             {/*titulo subtitulo e frase */}
             <div>
                 <div>
-                  <h1>Olá Usuário</h1>
+                  <h1>Olá {name}</h1>
                   <h4>Que bom ter você por aqui!!</h4>
                 </div>
                 <div>
@@ -105,8 +105,48 @@ function Home() {
                   />  
             </div>
         </div>
+        
+        {/*se não forem encontrados dados na busca*/}
+        {error !=="" &&(
+          <div>
+               <p>{error}</p>
+               
+          </div>
+         
+          
+        )}
 
-        {/*Parte 2 da pagina*/}
+        {findedBook &&(
+
+          <div>
+            <p>Livro encontrado</p>
+            <div>
+              <button
+                onClick={(e:MouseEvent<HTMLButtonElement>)=>{
+                    e.preventDefault();
+                    setFindedBook(false);
+                }}
+              >
+                voltar
+              </button>
+              {booksFinded?.map((book)=>(
+                <ListBook 
+                  url_img={book.url_img} 
+                  title={book.title}
+                  author={book.author}
+                  genre={book.genre}
+                  id={book.id}
+                  idUser={userId}
+                  
+                />
+              ))}
+            </div>
+               
+          </div>
+          
+        )}
+        {!findedBook &&(
+            /*Parte 2 da pagina*/
         <div>
            <h3>Livros em destaque</h3>
 
@@ -125,6 +165,8 @@ function Home() {
 
            </div>
         </div>
+        )}
+      
 
     </div>
   )

@@ -1,8 +1,9 @@
 import { optionsGET, URL } from "./api";
 
+
 export type GetbookByTitle={
     success:boolean;
-    books:{
+    books:[{
         id:number,
         title:string,
         author:string,
@@ -14,9 +15,25 @@ export type GetbookByTitle={
         url_img:string,
         isbn:string
     }
+    ]
+    
 }
 
-export default async function getSearchBook(title:string):Promise<object | null>{
+export type Book={
+  id:number;
+  url_img:string;
+  title:string;
+  author:string;
+  genre:string;
+  page?:number;
+  publisher?:string;
+  quantity?:number;
+  publication_date?:string;
+  isbn?:string;
+  idUser?:number
+}
+
+export default async function getSearchBook(title:string):Promise<Book[] | null>{
 
     console.log("valor de teste que chegou: ", title)
     try {
@@ -24,9 +41,18 @@ export default async function getSearchBook(title:string):Promise<object | null>
         
         if(!result.ok)throw new Error("Falha ao retornar dados de livros");
 
-        const res:GetbookByTitle = await result.json();
+        const res:GetbookByTitle= await result.json();
+        const list= res.books;
+        let listResultBook:Book[] = [];
         
-        return res.books;
+        //guarda todos os valores dentro do novo array;
+        list.map((book)=>{
+           const indexBook:Book = book
+           listResultBook.push(indexBook);
+        });
+
+        return listResultBook;
+        
         
     } catch (error) {
         console.error("Não foi possível retornar lista de livros: ", error);
