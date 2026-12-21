@@ -1,13 +1,13 @@
 import options, { URL } from "./api";
 
-export default async function postCreateLoan(idBook:number,idUser:number,loandate:string):Promise<boolean>{
+export default async function postCreateLoan(idBook:number,idUser:number,loanDate:string):Promise<boolean>{
     try {
 
         const result = await fetch(`${URL}loan/create`, options("POST",{
             id:0,
             idUser,
             idBook,
-            loandate,
+            loanDate,
             status:"",
             returned:false
 

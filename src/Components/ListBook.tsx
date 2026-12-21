@@ -11,7 +11,7 @@ import { useNavigate } from "react-router-dom";
         const navigation = useNavigate();
         const handleLoan = async(e: MouseEvent<HTMLButtonElement>):Promise<void>=>{
             e.preventDefault();
-            //console.log("clicou no botão e o id é esse: ", id);
+            console.log("clicou no botão e o id é esse: ", id, idUser);
             if(typeof idUser === 'number'){
                 const loan = await createLoan(id,idUser);
 
@@ -37,7 +37,7 @@ import { useNavigate } from "react-router-dom";
                   <p>{author}</p>
                   <p>{genre}</p>
                 </div>
-                {!quantity &&(
+                {typeof quantity == "number" && quantity > 0 &&(
                      <div>
                   <ButtonDefault 
                     title="Emprestar"

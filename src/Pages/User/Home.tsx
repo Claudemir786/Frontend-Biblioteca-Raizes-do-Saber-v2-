@@ -2,7 +2,7 @@ import { useEffect, useState, type ChangeEvent, type MouseEvent } from "react"
 import HeaderUser from "../../Components/HeaderUser"
 import Input from "../../Components/Input"
 import ButtonDefault from "../../Components/ButonDefault";
-import searchBook from "../../controller/bookController";
+import searchBook, { getListBooks } from "../../controller/bookController";
 import type { Book } from "../../Services/bookService";
 import ListBook from "../../Components/ListBook";
 import { useContext } from "react";
@@ -19,6 +19,7 @@ function Home() {
     const [booksFinded, setBooksFinded] = useState<Book[]>();
     const [userId,setUserId] = useState<number>();
     const [name,setName] = useState<string>("");
+    const [listBook,setListBook] = useState<Book[]>();
 
      const context = useContext(UserContext);
     
@@ -28,13 +29,28 @@ function Home() {
 
     useEffect(()=>{
      
-       const {id,name} = context;
+      const {id,name} = context;
       if(typeof id === "number" && typeof name === 'string'){
+        
         setUserId(id);
         setName(name);
+        console.log("id: ",userId);
       }
-      
-    },[])
+      handleListBooks();
+
+    },[]);
+   
+
+    async function handleListBooks(){
+
+      const books = await getListBooks();
+
+      if(!books){
+        setError("Não foi possível carregar livros");
+        return
+      }
+      setListBook(books);
+    }
      
     async function handleSearch(e:MouseEvent<HTMLButtonElement>){
       e.preventDefault();
@@ -137,6 +153,7 @@ function Home() {
                   genre={book.genre}
                   id={book.id}
                   idUser={userId}
+                  quantity={book.quantity}
                   
                 />
               ))}
@@ -150,20 +167,20 @@ function Home() {
         <div>
            <h3>Livros em destaque</h3>
 
-           {/*exemplo de card e como eles vão ser exibidos*/}
-           <div>
-                {/*div da img */}
-                <div>
-                  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRLNG-_TAVncVkil7DkI_LicP5eEGj2AU99dzRV4UQ0tA&s=10" alt="Capa do livro" />
-                </div>
-                {/*informaçãoes do livro*/}
-                <div>
-                  <p>Crime e castigo</p>
-                  <p>Fiador dostoyewisk</p>
-                  <p>romance</p>
-                </div>
-
-           </div>
+           {/*lista de livros*/}
+           {listBook ?listBook.map((book)=>(
+              <ListBook 
+                url_img={book.url_img}
+                title={book.title}
+                author={book.author}
+                genre={book.genre}
+                id={book.id}
+                quantity={book.quantity}
+                idUser={userId}
+              />
+           )) :(
+            <p>{error}</p>
+           )}
         </div>
         )}
       

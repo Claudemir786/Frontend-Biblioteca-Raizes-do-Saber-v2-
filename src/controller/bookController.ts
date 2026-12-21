@@ -1,6 +1,6 @@
 
 import type { Book } from "../Services/bookService";
-import getSearchBook from "../Services/bookService";
+import getSearchBook, { getBooks } from "../Services/bookService";
 
 
 
@@ -19,4 +19,18 @@ export default async function searchBook(title:string):Promise<string | Book[]>{
     }
     
     return books;
+}
+
+export async function getListBooks():Promise<Book[] | null>{
+
+    const listBooks = await getBooks();
+
+    if(!listBooks){
+        console.log("Livros não foram encontrados");
+        return null
+
+    }else{
+        console.log("Livros recebidos com sucesso");
+        return listBooks;
+    }
 }
