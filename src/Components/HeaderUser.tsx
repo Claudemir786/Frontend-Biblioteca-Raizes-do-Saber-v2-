@@ -6,9 +6,10 @@ type Props = {
     name:string;
     icon:ReactNode;
     navigate:string;
+    namePage:string;
 }
 
-const HeaderUser = ({name,icon,navigate}:Props)=>{
+const HeaderUser = ({name,icon,navigate,namePage}:Props)=>{
 
     const navigation = useNavigate();
 
@@ -17,6 +18,7 @@ const HeaderUser = ({name,icon,navigate}:Props)=>{
 
         <div>
             {icon}
+            <p>{namePage}</p>
         </div>
         
         <div>

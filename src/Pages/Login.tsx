@@ -4,7 +4,7 @@ import Logo from "../Components/Logo"
 import ButtonDefault from "../Components/ButonDefault"
 import { loginUser } from "../controller/userController"
 import { UserContext } from "../Context/UserContext";
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 
 const Login = () => {
 
@@ -119,6 +119,11 @@ const Login = () => {
 
 
             </form>
+
+            <div>
+                <p>não tem uma conta?</p>
+                <Link to={"/create"}>Cadastre-se</Link>
+            </div>
            
         </div>
 

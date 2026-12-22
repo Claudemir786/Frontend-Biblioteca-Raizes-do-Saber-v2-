@@ -1,5 +1,5 @@
 
-import postCreateLoan from "../Services/loanService";
+import postCreateLoan, { getLoansUser, type Loan } from "../Services/loanService";
 
 
 export default async function createLoan(idBook:number,idUser:number):Promise<boolean>{
@@ -26,5 +26,18 @@ export default async function createLoan(idBook:number,idUser:number):Promise<bo
         console.error("Falaha ao tentar criar o empréstimo: ", error);
         return false;
     }
+
+}
+
+export async function userLoans(userId:number):Promise<null | Loan[]>{
+
+    const loans = await getLoansUser(userId);
+
+    if(!loans){
+        console.error("Empréstimos ativos não encontrados e retornados");
+        return null;
+    }
+
+    return loans;
 
 }

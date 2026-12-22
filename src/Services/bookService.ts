@@ -1,4 +1,4 @@
-import { optionsGET, URL } from "./api";
+import { optionsGET, URLAPI } from "./api";
 
 
 export type GetbookApi={
@@ -37,7 +37,7 @@ export default async function getSearchBook(title:string):Promise<Book[] | null>
 
     console.log("valor de teste que chegou: ", title)
     try {
-        const result = await fetch(`${URL}book/search/title?title=${title}`, optionsGET());
+        const result = await fetch(`${URLAPI}book/search/title?title=${title}`, optionsGET());
         
         if(!result.ok)throw new Error("Falha ao retornar dados de livros");
 
@@ -65,7 +65,7 @@ export async function getBooks():Promise<Book[] | null>{
 
     try {
 
-        const result = await fetch(`${URL}book/books`, optionsGET());
+        const result = await fetch(`${URLAPI}book/books`, optionsGET());
 
         if(!result.ok)throw new Error("Erro ao fazer a requisição e obter lista de livros");
 

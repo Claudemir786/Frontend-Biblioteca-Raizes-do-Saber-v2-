@@ -34,7 +34,7 @@ export const App = () => {
           
         <main>
            <Routes>
-            <Route path="/" element={<Home/>}/>
+            <Route path="/" element={<Login/>}/>
             <Route path="/create" element={<Create/>}/>
             <Route path="/home" element={ id !=null ? <Home/> : <Login/>} />
             <Route path="/user/loans" element={  id !=null ?<UserLoans/> : <Login/>}/>

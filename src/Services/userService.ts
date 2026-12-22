@@ -1,4 +1,4 @@
-import options, { URL } from "./api";
+import options, { URLAPI } from "./api";
 
 export type UserLogin={
     success:boolean;
@@ -9,7 +9,7 @@ export async function postCreateUser(name:string,lastName:string,email:string,pa
 
     try {
 
-        const result = await fetch(`${URL}users/create`, {
+        const result = await fetch(`${URLAPI}users/create`, {
             method:"POST",
             headers:{"Content-Type": "application/json"},
             body:JSON.stringify({name,lastName,email,password}) 
@@ -31,7 +31,7 @@ export async function postLogin(email:string,password:string):Promise<boolean | 
     
     try {
         console.log("Dados que chegaram antes da requisição: ", email, password);
-        const result = await fetch(`${URL}users/login`, options("POST",{email, password}))
+        const result = await fetch(`${URLAPI}users/login`, options("POST",{email, password}))
 
         if(!result)throw new Error("Falha ao realizar login de usuário");
         console.log("Resultado vindo do backend");
