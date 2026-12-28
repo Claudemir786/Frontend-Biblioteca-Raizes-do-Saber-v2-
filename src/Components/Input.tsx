@@ -5,8 +5,8 @@ type Props = {
   placeholder: string;
   typeField: HTMLInputTypeAttribute;
   onChange: (e: ChangeEvent<HTMLInputElement>) => void;
-  icon: ReactNode;
-  required: boolean;
+  icon?: ReactNode;
+  required?: boolean;
   className?:string;
 };
 

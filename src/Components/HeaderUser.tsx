@@ -5,11 +5,10 @@ import { useNavigate } from "react-router-dom";
 type Props = {
     name:string;
     icon:ReactNode;
-    navigate:string;
     namePage:string;
 }
 
-const HeaderUser = ({name,icon,navigate,namePage}:Props)=>{
+const HeaderUser = ({name,icon,namePage}:Props)=>{
 
     const navigation = useNavigate();
 
@@ -31,7 +30,7 @@ const HeaderUser = ({name,icon,navigate,namePage}:Props)=>{
                 onClick={(e:MouseEvent<HTMLButtonElement>)=>{
                     e.preventDefault();
                     console.log("Clicou no botão")
-                    navigation(`${navigate}`)
+                    navigation("/user")
                 }}
             >
                 {name}

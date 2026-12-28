@@ -1,4 +1,4 @@
-import { postCreateUser, postLogin, type UserLogin } from "../Services/userService";
+import { getInfoUser, postCreateUser, postLogin, type UserLogin, type UserReturn } from "../Services/userService";
 import { VerifyEmail, VerifyPassword } from "../Util/ConfirmDataUser"
 
 
@@ -63,10 +63,19 @@ export async function loginUser(email:string,password:string):Promise<boolean | 
         return login;
     }
 
-    return true;
+    return true;    
+}
 
-    
+export async function infoUser(name:string):Promise<UserReturn | null>{
 
-    
+    const searchUser = await getInfoUser(name);
+
+    //verifica qual usuário retrnado corresponde ao mesmo id salvo
+    if(searchUser){
+      return searchUser;
+    }else{
+        return null;
+    }
+
 }
 

@@ -1,9 +1,20 @@
-import options, { URLAPI } from "./api";
+import options, { optionsGET, URLAPI } from "./api";
 
 export type UserLogin={
     success:boolean;
     user:{id:number,name:string, token:string}
 }
+
+export type UserReturn = {
+    users:[{
+        id:number,
+        userName:string,
+        lastName:string,
+        email:string
+    }]
+   
+}
+
 
 export async function postCreateUser(name:string,lastName:string,email:string,password:string):Promise<boolean>{
 
@@ -43,5 +54,21 @@ export async function postLogin(email:string,password:string):Promise<boolean | 
     } catch (error) {
         console.error("Falha ao fazer o login de usuário");
         return false;    
+    }
+}
+
+export async function getInfoUser(name:string):Promise<UserReturn | null>{
+    try {
+        console.log("nome enviado: ",name);
+        const res = await fetch(`${URLAPI}users/searchUser?name=${name}`, optionsGET());
+
+        if(!res.ok)throw new Error("Falha ao retornar dados do usuário");
+
+        const user:UserReturn = await res.json()
+        return user;
+
+    } catch (error) {
+        console.error("Falha ao retornar os dados do usuário");
+        return null;
     }
 }

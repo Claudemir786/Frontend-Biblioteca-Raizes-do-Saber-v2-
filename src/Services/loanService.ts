@@ -46,7 +46,7 @@ export default async function postCreateLoan(idBook:number,idUser:number,loanDat
     }
 }
 
-export async function getLoansUser(userId:number):Promise<null | Loan[]>{
+export async function LoansUser(userId:number):Promise<null | Loan[]>{
 
     try {
 
@@ -67,5 +67,28 @@ export async function getLoansUser(userId:number):Promise<null | Loan[]>{
         console.error("Falha ao retornar emprésstimos ativos do usuário: ", error);
         return null;
     }
+}
 
+export async function historicLoanUser(userId:number):Promise<null | Loan[]>{
+
+    try {
+
+        const result = await fetch(`${URLAPI}loan/historic/user/confirmed`, options("POST", {idUser:userId}));
+
+        if(!result.ok)throw new Error("Histórico de empréstimos não retornaram");
+
+        const res:ResponseLoan = await result.json();
+
+        let listLoan:Loan[] = [];
+
+        res.loans.map((loan)=>{
+            listLoan.push(loan);
+        });
+
+        return listLoan;
+        
+    } catch (error) {
+        console.error("Falha ao buscar histórico de empréstimos do usuário");
+        return null;
+    }
 }

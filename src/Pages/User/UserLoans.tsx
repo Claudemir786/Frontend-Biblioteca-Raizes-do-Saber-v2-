@@ -12,14 +12,15 @@ function UserLoans() {
 
   const [findedLoans,setFindedLoans] = useState<boolean>(false)//controla a lista de empréstimos que podem ser renderizadas
   const [listLoan,setListLoan] = useState<Loan[]>([]);//lista de empréstimos que sera renderizado
-
+  const [nameUser,setName] = useState<string>("")
   const context = useContext(UserContext);
 
   if(!context)throw new Error("User context não encontrado");
 
   useEffect(()=>{
-    const{id} = context;
-    if(id){
+    const{id,name} = context;
+    if(id && name){
+      setName(name);
       handleLoans(id);
     }
    
@@ -47,9 +48,8 @@ function UserLoans() {
 
         {/*Cabeçalho */}
         <HeaderUser
-          name="Teste"
+          name={nameUser}
           namePage="Meus Empréstimos"
-          navigate="/user"
           icon={<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.751a.25.25 0 0 0 .407.195l2.28-1.834a.5.5 0 0 1 .627 0l2.28 1.834A.25.25 0 0 0 16 9.751V2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>}
         />
 
